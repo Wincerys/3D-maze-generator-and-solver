@@ -34,9 +34,10 @@ class TaskCMazeSolver(MazeSolver):
     
     def is_valid_move(self, maze: Maze3D, current_position: Coordinates3D, next_position: Coordinates3D) -> bool:
         """
-        Checks if the move to the next position is valid.
+        Checks if the move to the next position is valid: the two cells must be adjacent in the maze
+        (hasWall() returns False for cells that aren't adjacent at all) and have no wall between them.
         """
-        if not maze.hasCell(next_position):
+        if next_position not in maze.neighbours(current_position):
             return False
         if maze.hasWall(current_position, next_position):
             return False
@@ -97,9 +98,11 @@ class TaskCMazeSolver(MazeSolver):
         best_path = []
         best_entrance = None
         best_exit = None
+        total_cells_explored = 0
 
         for entrance in entrances:
             visited = self.bfs_explore(maze, entrance)
+            total_cells_explored += self.cells_explored
             for exit in all_exits:
                 if exit in visited:
                     path_to_exit = self.backtrack_path(visited, entrance, exit)
@@ -110,10 +113,14 @@ class TaskCMazeSolver(MazeSolver):
                         best_entrance = entrance
                         best_exit = exit
 
+        # Every entrance was explored, so report the cells explored across all of them
+        self.cells_explored = total_cells_explored
         self.entrance_used = best_entrance
         self.exit_used = best_exit
         self.m_solverPath = [(cell, False) for cell in best_path]
         self.distance = len(best_path) - 1  # Distance is the number of steps in the path
+        if best_entrance is not None:
+            self.solved(best_entrance, best_exit)
 
         # Print the results
         print(f"Distance between entrance {self.entrance_used} and exit {self.exit_used}: {self.distance}")
