@@ -1,5 +1,7 @@
 # 3D Maze Generation and Solving Algorithms
 
+[![CI](https://github.com/Wincerys/3D-maze-generator-and-solver/actions/workflows/ci.yml/badge.svg)](https://github.com/Wincerys/3D-maze-generator-and-solver/actions/workflows/ci.yml)
+
 > ⚠️ **ACADEMIC INTEGRITY NOTICE**  
 > This is an **individual university project** completed for **RMIT University - COSC2123: Algorithms and Analysis**.  
 > **DO NOT COPY OR REUSE THIS CODE FOR ACADEMIC SUBMISSIONS.**  
@@ -123,17 +125,17 @@ Cost = cells_explored + distance(entrance, exit)
 
 **My Approach:**
 
-I attempted to solve this by:
+`solving/taskCMazeSolver.py`:
 
 1. **Exploration Strategy:**
-   - Modified existing solvers to explore from multiple entrances
-   - Tracked which exits were discovered during exploration
-   - Recorded the number of cells visited
+   - Runs a breadth-first search from every entrance
+   - Records, for each reachable cell, its distance from that entrance and the cell it was reached from
+   - Stops a search early once every exit has been found
 
 2. **Path Selection:**
-   - Computed distances between discovered entrance-exit pairs
-   - Attempted to balance exploration cost with path length
-   - Selected the pair with lowest combined cost
+   - For each entrance/exit pair, rebuilds the shortest path from the BFS parents
+   - Scores the pair as `path length + cells explored by that entrance's search`
+   - Picks the lowest-scoring pair and reports its path and distance
 
 **Challenges Encountered:**
 - Balancing thorough exploration vs. minimizing cells visited proved difficult
@@ -176,7 +178,7 @@ I experimented with strategies to create more challenging mazes:
 ## 🛠️ Technology & Implementation
 
 ### Core Technologies
-- **Python 3.6.8+**
+- **Python 3.10+**
 - **Graph Theory** implementations
 - **Algorithm Design** paradigms
 - **Data Structures** (graphs, sets, stacks)
@@ -212,38 +214,39 @@ class AdjListGraph:
 ## 🏗️ Project Structure
 
 ```
-3d-maze-algorithms/
-├── mazeTester2.py              # Main execution script
-├── generatorSelector.py        # Generator routing logic
-├── solverSelector.py           # Solver routing logic
+3D-maze-generator-and-solver/
+├── mazeTester2.py              # Entry point: python mazeTester2.py <config.json>
+├── generatorSelector.py        # Maps a generator name to its class
+├── solverSelector.py           # Maps a solver name to its class
+├── sampleConfig01TaskA.json    # Sample configurations (see below)
+├── sampleConfig02TaskB.json
+├── sampleConfig03TaskC.json
+├── sampleConfig04TaskD.json
 │
 ├── maze/
-│   ├── maze3D.py              # 3D maze data structure
-│   ├── util.py                # Coordinate class and utilities
-│   ├── graph.py               # Abstract graph interface
-│   └── adjListGraph.py        # Adjacency list implementation
+│   ├── maze3D.py               # 3D maze data structure
+│   ├── util.py                 # Coordinates3D and WallCoordinates
+│   ├── graph.py                # Abstract graph interface
+│   ├── adjListGraph.py         # Adjacency list implementation
+│   └── maze_viz.py             # matplotlib visualiser (provided)
 │
 ├── generation/
-│   ├── mazeGenerator.py       # Abstract generator class
-│   ├── recurBackGenerator.py # Recursive backtracking (provided)
-│   ├── primGenerator.py       # Prim's algorithm (implemented)
-│   ├── wilsonGenerator.py     # Wilson's algorithm (implemented)
-│   └── taskDGenerator.py      # Adversarial generator (implemented)
+│   ├── mazeGenerator.py        # Abstract generator class
+│   ├── recurBackGenerator.py   # Recursive backtracking (provided)
+│   ├── primGenerator.py        # Prim's algorithm (implemented)
+│   ├── wilsonGenerator.py      # Wilson's algorithm (implemented)
+│   └── taskDMazeGenerator.py   # Adversarial generator (implemented)
 │
 ├── solving/
-│   ├── mazeSolver.py          # Abstract solver class
-│   ├── recurBackSolver.py    # Recursive backtracking (provided)
-│   ├── wallFollowingSolver.py # Wall following (implemented)
-│   ├── pledgeSolver.py        # Pledge algorithm (implemented)
-│   └── taskCSolver.py         # Optimal path finder (implemented)
+│   ├── mazeSolver.py           # Abstract solver class
+│   ├── recurBackMazeSolver.py  # Recursive backtracking (provided)
+│   ├── wallFollowingSolver.py  # Wall following (implemented)
+│   ├── pledgeSolver.py         # Pledge algorithm (implemented)
+│   └── taskCMazeSolver.py      # Best entrance/exit pair finder (implemented)
 │
-├── config/
-│   ├── sampleConfig01TaskA.json  # Task A configuration
-│   ├── sampleConfig02TaskB.json  # Task B configuration
-│   ├── sampleConfig03TaskC.json  # Task C configuration
-│   └── sampleConfig04TaskD.json  # Task D configuration
-│
-└── README.md
+├── tests/test_mazes.py         # pytest suite
+├── requirements.txt            # matplotlib (for the visualisation)
+└── requirements-dev.txt        # + pytest
 ```
 
 ---
@@ -251,49 +254,84 @@ class AdjListGraph:
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.6.8 or later
-- matplotlib (for visualization, optional)
+- Python 3.10 or later
+- matplotlib, to draw the maze (optional: without it the maze is still generated and solved)
+
+### Setup
+
+```bash
+git clone https://github.com/Wincerys/3D-maze-generator-and-solver.git
+cd 3D-maze-generator-and-solver
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scriptsctivate
+pip install -r requirements.txt
+```
 
 ### Running the Project
 
 ```bash
-# Generate maze using Prim's algorithm
-python3 mazeTester2.py config/sampleConfig01TaskA.json
+# Task A: Wilson's generator, recursive backtracking solver
+python3 mazeTester2.py sampleConfig01TaskA.json
 
-# Solve maze with Wall Following algorithm
-python3 mazeTester2.py config/sampleConfig02TaskB.json
+# Task B: recursive backtracking generator, Pledge solver
+python3 mazeTester2.py sampleConfig02TaskB.json
 
-# Find optimal entrance-exit pair (unknown exits)
-python3 mazeTester2.py config/sampleConfig03TaskC.json
+# Task C: find the best entrance/exit pair
+python3 mazeTester2.py sampleConfig03TaskC.json
 
-# Generate adversarial maze
-python3 mazeTester2.py config/sampleConfig04TaskD.json
+# Task D: adversarial generator matched to the solver
+python3 mazeTester2.py sampleConfig04TaskD.json
 ```
+
+The program prints the generation and solving times, the number of cells the
+solver explored, and the entrance and exit it used. Then it opens a window
+showing every level:
+
+![Example: a 3-level maze solved with the Pledge algorithm](docs/example-maze.png)
+
+On each level:
+- **Arrows** mark the entrances and exits.
+- **Red ▲** and **blue ▼** mark passages up to the level above and down to the level below.
+- **Circles** mark the cells the solver visited. They go from dark grey (visited first) to bright green (visited last). Backtracking steps aren't drawn.
 
 ### Configuration Files
 
-Configuration files specify:
-- Maze dimensions (levels, rows, columns per level)
-- Number of entrances and exits
-- Generator algorithm to use
-- Solver algorithm to use
-- Random seed (for reproducibility)
-
-Example configuration:
+Example (`sampleConfig02TaskB.json`):
 ```json
 {
-  "mazeType": "3D",
-  "levels": 3,
-  "rows": [5, 6, 10],
-  "columns": [5, 6, 5],
-  "entrances": 2,
-  "exits": 3,
-  "generator": "prim",
-  "solver": "wallFollowing",
-  "seed": 42,
-  "visualize": true
+    "levelSpecs": [[5,5],[6,6],[10,5]],
+    "entrances": [[1,-1,0]],
+    "exits": [[0,3,5],[2,10,4]],
+    "generator": "recur",
+    "solver": "pledge",
+    "solverEntranceIndex": 0,
+    "visualise": true
 }
 ```
+
+| Key | Meaning |
+|-----|---------|
+| `levelSpecs` | `[rows, columns]` for each level, from level 0 (bottom) upward |
+| `entrances`, `exits` | `[level, row, column]` cells just outside a level: row `-1` or `rows`, or column `-1` or `columns` |
+| `generator` | `recur`, `prim`, `wilson`, or `taskD` (adversarial, chosen to suit the solver) |
+| `solver` | `recur`, `wall`, `pledge`, or `taskC` |
+| `solverEntranceIndex` | Which entrance the solver starts from (index into `entrances`). Leave it out for `taskC`, which chooses its own |
+| `visualise` | `true` to draw the maze |
+| `fileOutput` | *Optional.* Save the drawing to this image file instead of opening a window |
+| `randSeed` | *Optional.* Random seed, to make a run repeatable |
+
+### Running the Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The suite runs every generator on several level layouts and random seeds, and
+checks that each maze is *perfect*: every cell reachable, with exactly one
+route between any two cells. It checks that every solver reaches an exit
+without passing through a wall. It also runs `mazeTester2.py` on each sample
+config. GitHub Actions runs the suite on every push.
 
 ---
 
