@@ -1,0 +1,2 @@
+# Only needed to draw the maze; without it the program still generates and solves.
+matplotlib>=3.5
