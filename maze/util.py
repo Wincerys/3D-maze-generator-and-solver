@@ -16,7 +16,6 @@ class Coordinates3D:
 class Coordinates3D:
     """
     Represent 3D coordinates for maze cells.
-    Note this is not exactly the same as Coordinate from Assignment 1.
     """
 
     def __init__(self, level: int, row:int, col:int):

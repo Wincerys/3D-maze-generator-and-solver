@@ -1,23 +1,11 @@
-Copyright (c) 2024-2026 Jatanjeet Singh
+Copyright (c) 2024 Jatanjeet Singh
+All rights reserved.
 
-ACADEMIC PROJECT - NOT FOR REUSE
+This repository is shared publicly as a portfolio piece. You are welcome to
+read the code, but no licence is granted to copy, modify, distribute or reuse
+it.
 
-This repository contains academic coursework completed for RMIT University.
+Contact: jsgk1056@gmail.com
 
-STRICTLY PROHIBITED:
-- Using this code for academic submissions at any educational institution
-- Copying, modifying, or adapting this code for coursework
-- Submitting this work or derivatives as your own
-
-VIEWING PERMITTED FOR:
-- Potential employers evaluating technical skills
-- Recruiters assessing coding abilities
-- Educational review and learning (without copying)
-
-This code is provided "as-is" for portfolio demonstration purposes only.
-Any academic use constitutes plagiarism and academic dishonesty.
-
-If you are a student: DO NOT COPY THIS CODE. You will be caught by plagiarism 
-detection systems and face serious academic consequences.
-
-For inquiries: jsgk1056@gmail.com
+Files that came with the course starter framework (for example
+maze/maze_viz.py) keep the copyright notices in their headers.

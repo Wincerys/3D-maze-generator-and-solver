@@ -10,8 +10,7 @@ from maze.adjListGraph import AdjListGraph
 
 class Maze3D:
     """
-    Class representing for 3D mazes.  Different from Assignment 1, now we only have a single class representing
-    a maze (and no need for you to implement one).
+    Class representing a 3D maze.
     """
 
     # Inner class, used to define constants, for indicating which indices corresond to what for list storing

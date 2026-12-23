@@ -2,21 +2,7 @@
 
 [![CI](https://github.com/Wincerys/3D-maze-generator-and-solver/actions/workflows/ci.yml/badge.svg)](https://github.com/Wincerys/3D-maze-generator-and-solver/actions/workflows/ci.yml)
 
-> ⚠️ **ACADEMIC INTEGRITY NOTICE**  
-> This is an **individual university project** completed for **RMIT University - COSC2123: Algorithms and Analysis**.  
-> **DO NOT COPY OR REUSE THIS CODE FOR ACADEMIC SUBMISSIONS.**  
-> This repository is public for **employment portfolio purposes only**.  
-> Any academic use constitutes plagiarism and will be detected.
-
----
-
-## 🎓 Project Information
-
-**Course:** COSC2123 - Algorithms and Analysis  
-**Institution:** RMIT University  
-**Semester:** Semester 1, 2024  
-**Project Type:** Individual Assignment  
-**Status:** ✅ Completed Solo
+> Built as an individual university project and shared as a portfolio piece. See [LICENSE](LICENSE).
 
 ---
 
@@ -523,28 +509,20 @@ I can explain the implementation details, algorithm trade-offs, and design decis
 
 ## 📄 License
 
-```
-Copyright (c) 2024 Jatanjeet Singh
-All Rights Reserved
-
-ACADEMIC PROJECT - NOT FOR REUSE
-
-This code is provided for portfolio demonstration purposes only.
-NOT licensed for use, modification, or distribution.
-Academic use constitutes plagiarism and academic dishonesty.
-```
+Copyright (c) 2024 Jatanjeet Singh. All rights reserved.
+Shared as a portfolio piece; see [LICENSE](LICENSE). The course starter files keep their own copyright notices.
 
 ---
 
 ## 🙏 Acknowledgments
 
-- **RMIT University**: Course materials and algorithm descriptions
+- **Course starter framework**: the maze and graph classes, visualiser, tester and the recursive-backtracking generator and solver were provided by the university course (marked "provided" in the project structure above), along with the algorithm descriptions
 - **Algorithm Design**: Classic algorithms from computer science literature
 - **Python**: Standard library and data structures
 
 ---
 
-**Project Status:** ✅ Completed Solo | 🔒 Academic Portfolio Only
+**Project Status:** ✅ Completed Solo
 
 ---
 

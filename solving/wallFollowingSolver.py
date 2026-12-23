@@ -53,7 +53,7 @@ class WallFollowingMazeSolver(MazeSolver):
           From the current position, run a standard BFS to find the
           shortest path to any exit. This guarantees termination.
 
-    The combination is faithful to the assignment description while
+    The combination is faithful to the task description while
     handling the genuine 3D edge case.
     """
 
